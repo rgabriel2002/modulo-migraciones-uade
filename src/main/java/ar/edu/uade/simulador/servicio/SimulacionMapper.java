@@ -8,6 +8,7 @@ import ar.edu.uade.simulador.dto.SimulacionResponse;
 import ar.edu.uade.simulador.dto.ItemSimuladoDTO;
 import ar.edu.uade.simulador.dto.PlanRefDTO;
 import ar.edu.uade.simulador.dto.TituloIntermedioDTO;
+import ar.edu.uade.simulador.dto.TituloIntermedioOrigenDTO;
 import ar.edu.uade.simulador.dominio.Materia;
 import ar.edu.uade.simulador.dominio.PlanMateria;
 import ar.edu.uade.simulador.motor.ItemSimulado;
@@ -43,8 +44,18 @@ public class SimulacionMapper {
                 .map(this::toRef)
                 .toList();
 
+        TituloIntermedioOrigenDTO tituloIntermedioOrigen =
+                resultado.tituloIntermedioOrigen() == null
+                        ? null
+                        : new TituloIntermedioOrigenDTO(
+                                resultado.tituloIntermedioOrigen().nombre(),
+                                resultado.tituloIntermedioOrigen().total(),
+                                resultado.tituloIntermedioOrigen().aprobadas(),
+                                resultado.tituloIntermedioOrigen().restantes());
+
         return new SimulacionResponse(
-                toRef(planOrigen), toRef(planDestino), items, resumenDto, optativas);
+                toRef(planOrigen), toRef(planDestino), items, resumenDto, optativas,
+                tituloIntermedioOrigen);
     }
 
     private ItemSimuladoDTO toItem(ItemSimulado item) {

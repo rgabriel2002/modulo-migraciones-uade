@@ -116,7 +116,23 @@ class ApiEndpointsTest {
                 .andExpect(jsonPath("$.resumen.tituloIntermedio.total").value(31))
                 .andExpect(jsonPath("$.resumen.tituloIntermedio.avance").value(10))
                 .andExpect(jsonPath("$.optativasSinCorrespondencia.length()").value(1))
-                .andExpect(jsonPath("$.optativasSinCorrespondencia[0].codigo").value("OPT-TDS-I"));
+                .andExpect(jsonPath("$.optativasSinCorrespondencia[0].codigo").value("OPT-TDS-I"))
+                // Origen 1121 sin título intermedio: el campo va null.
+                .andExpect(jsonPath("$.tituloIntermedioOrigen").isEmpty());
+    }
+
+    @Test
+    void devuelveElTituloIntermedioDelOrigen() throws Exception {
+        mockMvc.perform(post("/api/v1/simulaciones")
+                        .header("X-Legajo", "1100002")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"codigoPlanOrigen\":\"1621\",\"codigoPlanDestino\":\"5010\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.nombre")
+                        .value("Analista en Informática"))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.total").value(31))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.aprobadas").value(4))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.restantes").value(27));
     }
 
     @Test

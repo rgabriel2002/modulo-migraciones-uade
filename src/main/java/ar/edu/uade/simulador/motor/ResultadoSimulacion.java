@@ -6,5 +6,6 @@ import java.util.List;
 public record ResultadoSimulacion(
         List<ItemSimulado> items,
         ResumenSimulacion resumen,
-        List<Materia> optativasSinCorrespondencia) {
+        List<Materia> optativasSinCorrespondencia,
+        TituloIntermedioOrigen tituloIntermedioOrigen) {
 }
