@@ -116,6 +116,11 @@ El front queda servido en **http://localhost:8080/**.
 7. Presionar **Descargar PDF** para bajar el reporte en PDF (acta de
    equivalencias con las materias reconocidas).
 
+Si el **plan de origen** tiene título intermedio (ej. Ingeniería → Analista
+en Informática), el informe muestra un aviso: “Te faltan N materias para
+obtener el título intermedio de tu plan actual”. Con el legajo `1100002`
+(origen 1621) son 27 (31 del título menos 4 aprobadas).
+
 El legajo se persiste en `localStorage` con la clave `simulador-legajo`. La
 pestaña activa se persiste en la URL con `?vista=mapa` (sin el parámetro se
 abre el informe).

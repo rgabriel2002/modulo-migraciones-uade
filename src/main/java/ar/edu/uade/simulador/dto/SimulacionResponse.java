@@ -8,5 +8,6 @@ public record SimulacionResponse(
         @NotNull(message = "no debe estar vacío") PlanRefDTO planDestino,
         @NotNull(message = "no debe estar vacío") List<ItemSimuladoDTO> items,
         @NotNull(message = "no debe estar vacío") ResumenDTO resumen,
-        @NotNull(message = "no debe estar vacío") List<MateriaRefDTO> optativasSinCorrespondencia) {
+        @NotNull(message = "no debe estar vacío") List<MateriaRefDTO> optativasSinCorrespondencia,
+        TituloIntermedioOrigenDTO tituloIntermedioOrigen) {
 }

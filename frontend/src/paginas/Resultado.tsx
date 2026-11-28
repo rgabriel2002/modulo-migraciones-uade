@@ -210,6 +210,27 @@ export function Resultado() {
                 ]}
               />
 
+              {/* Ojo con el título intermedio del plan ORIGEN: solo aparece
+                  si la carrera actual lo tiene definido. */}
+              {resultado.tituloIntermedioOrigen && (
+                <div className="card border-[#f0d48a] bg-[#fff8e8]">
+                  <div className="flex items-start gap-3">
+                    <IconoInfo className="mt-0.5 h-5 w-5 shrink-0 text-[#8a6d1f]" />
+                    <div>
+                      <h2 className="m-0 text-[1rem] font-semibold text-ink">
+                        Título intermedio de tu plan actual
+                      </h2>
+                      <p className="m-0 mt-1 text-[0.875rem] text-muted">
+                        {resultado.tituloIntermedioOrigen.restantes > 0
+                          ? `Te faltan ${resultado.tituloIntermedioOrigen.restantes} materias para obtener el título intermedio de tu plan actual: ${resultado.tituloIntermedioOrigen.nombre}.`
+                          : `Ya tenés completo el título intermedio de tu plan actual: ${resultado.tituloIntermedioOrigen.nombre}.`}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {resultado.resumen.tituloIntermedio.total > 0 && (
               <div className="card">
                 <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="m-0 text-[1rem] font-semibold text-ink">
@@ -230,6 +251,7 @@ export function Resultado() {
                   />
                 </div>
               </div>
+              )}
 
               <TablaResultado items={resultado.items} />
 

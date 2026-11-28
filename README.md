@@ -874,6 +874,12 @@ Campos del resumen:
 | `tituloIntermedio.total` | Total de materias del título intermedio |
 | `tituloIntermedio.avance` | Porcentaje de avance del título intermedio |
 
+Además, la respuesta incluye `tituloIntermedioOrigen` (nullable): el avance del
+**título intermedio del plan de origen** según el historial real del alumno —
+`{ nombre, total, aprobadas, restantes }`. Es `null` cuando el plan origen no
+define título intermedio. El front lo usa para avisar “te faltan N materias
+para recibirte como …” antes de migrar.
+
 Reglas de reconocimiento:
 
 1. **Misma materia:** mismo código de materia y misma carga horaria entre planes.
