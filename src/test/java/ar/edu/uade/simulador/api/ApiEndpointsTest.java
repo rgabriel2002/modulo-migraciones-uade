@@ -116,7 +116,62 @@ class ApiEndpointsTest {
                 .andExpect(jsonPath("$.resumen.tituloIntermedio.total").value(31))
                 .andExpect(jsonPath("$.resumen.tituloIntermedio.avance").value(10))
                 .andExpect(jsonPath("$.optativasSinCorrespondencia.length()").value(1))
-                .andExpect(jsonPath("$.optativasSinCorrespondencia[0].codigo").value("OPT-TDS-I"));
+                .andExpect(jsonPath("$.optativasSinCorrespondencia[0].codigo").value("OPT-TDS-I"))
+                // Origen 1121 sin título intermedio: el campo va null.
+                .andExpect(jsonPath("$.tituloIntermedioOrigen").isEmpty());
+    }
+
+    @Test
+    void devuelveElPlanDeElectronica() throws Exception {
+        mockMvc.perform(get("/api/v1/planes/9524"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.codigoPlan").value("9524"))
+                .andExpect(jsonPath("$.carrera").value("Ingeniería Electrónica"))
+                .andExpect(jsonPath("$.materias.length()").value(54))
+                .andExpect(jsonPath("$.materias[0].codigo").value("2.1.176"))
+                .andExpect(jsonPath("$.materias[9].codigo").value("3.4.057"))
+                .andExpect(jsonPath("$.materias[9].correlativas.length()").value(1))
+                .andExpect(jsonPath("$.materias[9].correlativas[0].codigo").value("3.4.056"))
+                .andExpect(jsonPath("$.materias[9].correlativas[0].tipo").value("CURSADA"))
+                // Examen de Inglés: requisito de 0 horas, permitido desde V5.
+                .andExpect(jsonPath("$.materias[47].codigo").value("2.4.216"))
+                .andExpect(jsonPath("$.materias[47].cargaHoraria").value(0));
+    }
+
+    @Test
+    void devuelveLaSituacionDelAlumnoDeElectronica() throws Exception {
+        mockMvc.perform(get("/api/v1/estudiantes/situacion").header("X-Legajo", "1100003"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.legajo").value("1100003"))
+                .andExpect(jsonPath("$.planesActivos.length()").value(1))
+                .andExpect(jsonPath("$.planesActivos[0].codigo").value("9524"))
+                .andExpect(jsonPath("$.planesActivos[0].carrera").value("Ingeniería Electrónica"));
+    }
+
+    @Test
+    void simulaDesdeElectronicaYDevuelveSuTituloIntermedio() throws Exception {
+        mockMvc.perform(post("/api/v1/simulaciones")
+                        .header("X-Legajo", "1100003")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"codigoPlanOrigen\":\"9524\",\"codigoPlanDestino\":\"1621\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.planOrigen.codigo").value("9524"))
+                .andExpect(jsonPath("$.planDestino.codigo").value("1621"))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.nombre")
+                        .value("Técnico/a Universitario/a en Electrónica"))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.total").value(31))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.aprobadas").value(11))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.restantes").value(20))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.pendientes.length()").value(20))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.pendientes[0].codigo").value("3.1.020"))
+                // Materias compartidas con Ingeniería: reconocidas por MISMA_MATERIA.
+                .andExpect(jsonPath("$.items[21].codigo").value("3.1.049"))
+                .andExpect(jsonPath("$.items[21].estado").value("APROBADA"))
+                .andExpect(jsonPath("$.items[21].reconocimiento.tipo").value("MISMA_MATERIA"))
+                .andExpect(jsonPath("$.items[27].codigo").value("3.1.056"))
+                .andExpect(jsonPath("$.items[27].estado").value("APROBADA"))
+                .andExpect(jsonPath("$.resumen.aprobadas").value(2))
+                .andExpect(jsonPath("$.resumen.materiasReconocidas").value(2));
     }
 
     @Test
@@ -202,7 +257,7 @@ class ApiEndpointsTest {
                         .header("X-Legajo", "1100002")
                         .param("excluir", "1621"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(6))
+                .andExpect(jsonPath("$.length()").value(7))
                 .andExpect(jsonPath("$[0].codigoPlan").value("1121"))
                 .andExpect(jsonPath("$[0].facultad").value("Facultad de Ingeniería y Ciencias Exactas"))
                 .andExpect(jsonPath("$[1].codigoPlan").value("5010"))
@@ -212,7 +267,9 @@ class ApiEndpointsTest {
                 .andExpect(jsonPath("$[4].codigoPlan").value("5030"))
                 .andExpect(jsonPath("$[4].carrera").value("Licenciatura en Finanzas"))
                 .andExpect(jsonPath("$[5].codigoPlan").value("5040"))
-                .andExpect(jsonPath("$[5].carrera").value("Licenciatura en Biotecnología"));
+                .andExpect(jsonPath("$[5].carrera").value("Licenciatura en Biotecnología"))
+                .andExpect(jsonPath("$[6].codigoPlan").value("9524"))
+                .andExpect(jsonPath("$[6].carrera").value("Ingeniería Electrónica"));
     }
 
     @Test

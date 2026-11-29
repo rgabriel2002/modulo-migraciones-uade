@@ -41,6 +41,14 @@ export type TituloIntermedio = {
   avance: number;
 };
 
+export type TituloIntermedioOrigen = {
+  nombre: string;
+  total: number;
+  aprobadas: number;
+  restantes: number;
+  pendientes: MateriaRef[];
+};
+
 export type Resumen = {
   aprobadas: number;
   pendientesDeFinal: number;
@@ -57,6 +65,7 @@ export type SimulacionResponse = {
   items: ItemSimulado[];
   resumen: Resumen;
   optativasSinCorrespondencia: MateriaRef[];
+  tituloIntermedioOrigen: TituloIntermedioOrigen | null;
 };
 
 export type SituacionAcademica = {

@@ -117,6 +117,34 @@ class MotorSimulacionTest {
         assertThat(resultado.optativasSinCorrespondencia())
                 .extracting(Materia::getCodigo)
                 .containsExactly("9.9.005");
+
+        // El plan origen (1121) no tiene título intermedio: el campo va null.
+        assertThat(resultado.tituloIntermedioOrigen()).isNull();
+    }
+
+    @Test
+    void calculaElTituloIntermedioDelOrigen() {
+        plan1621.setTituloIntermedioNombre("Analista en Informática");
+
+        List<HistorialAcademico> historial = List.of(
+                historial(fundamentos, EstadoMateria.APROBADA),
+                historial(sistemas, EstadoMateria.APROBADA),
+                historial(baseDeDatos, EstadoMateria.FINAL));
+
+        ResultadoSimulacion resultado = motor.simular(new ContextoSimulacion(
+                estudiante, plan1621, plan1121, List.of(), historial));
+
+        assertThat(resultado.tituloIntermedioOrigen()).isNotNull();
+        assertThat(resultado.tituloIntermedioOrigen().nombre())
+                .isEqualTo("Analista en Informática");
+        assertThat(resultado.tituloIntermedioOrigen().total()).isEqualTo(6);
+        assertThat(resultado.tituloIntermedioOrigen().aprobadas()).isEqualTo(2);
+        assertThat(resultado.tituloIntermedioOrigen().restantes()).isEqualTo(4);
+        // Pendientes ordenadas por ubicación: discreta, programación I,
+        // base de datos y programación II (fundamentos y sistemas aprobadas).
+        assertThat(resultado.tituloIntermedioOrigen().pendientes())
+                .extracting(Materia::getCodigo)
+                .containsExactly("9.9.001", "9.9.006", "9.9.002", "9.9.003");
     }
 
     @Test
