@@ -51,7 +51,10 @@ public class SimulacionMapper {
                                 resultado.tituloIntermedioOrigen().nombre(),
                                 resultado.tituloIntermedioOrigen().total(),
                                 resultado.tituloIntermedioOrigen().aprobadas(),
-                                resultado.tituloIntermedioOrigen().restantes());
+                                resultado.tituloIntermedioOrigen().restantes(),
+                                resultado.tituloIntermedioOrigen().pendientes().stream()
+                                        .map(this::toRef)
+                                        .toList());
 
         return new SimulacionResponse(
                 toRef(planOrigen), toRef(planDestino), items, resumenDto, optativas,
