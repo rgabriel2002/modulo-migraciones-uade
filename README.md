@@ -877,9 +877,11 @@ Campos del resumen:
 
 Además, la respuesta incluye `tituloIntermedioOrigen` (nullable): el avance del
 **título intermedio del plan de origen** según el historial real del alumno —
-`{ nombre, total, aprobadas, restantes }`. Es `null` cuando el plan origen no
-define título intermedio. El front lo usa para avisar “te faltan N materias
-para recibirte como …” antes de migrar.
+`{ nombre, total, aprobadas, restantes, pendientes }`, donde `pendientes` es
+la lista de las materias que faltan, ordenadas por año/cuatrimestre/código.
+Es `null` cuando el plan origen no define título intermedio. El front lo usa
+para avisar “te faltan N materias para recibirte como …” antes de migrar, con
+un detalle desplegable que lista cuáles son.
 
 Reglas de reconocimiento:
 

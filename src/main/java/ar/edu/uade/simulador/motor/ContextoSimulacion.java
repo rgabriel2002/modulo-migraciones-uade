@@ -86,8 +86,9 @@ public class ContextoSimulacion {
 
     /**
      * Avance del título intermedio del plan origen: total de materias que lo
-     * integran, aprobadas según el historial real y cuántas faltan.
-     * Null si el plan origen no define título intermedio.
+     * integran, aprobadas según el historial real, cuántas faltan y cuáles son
+     * (ordenadas por ubicación en el plan). Null si el plan origen no define
+     * título intermedio.
      */
     public TituloIntermedioOrigen tituloIntermedioOrigen() {
         String nombre = planOrigen.getTituloIntermedioNombre();
@@ -104,8 +105,17 @@ public class ContextoSimulacion {
                         .filter(estado -> estado == EstadoMateria.APROBADA)
                         .isPresent())
                 .count();
+        List<Materia> pendientes = planOrigen.getMaterias().stream()
+                .filter(PlanMateria::isEsTituloIntermedio)
+                .filter(pm -> estadoDe(pm.getMateria())
+                        .filter(estado -> estado == EstadoMateria.APROBADA)
+                        .isEmpty())
+                .sorted(PlanMateria.porUbicacion())
+                .map(PlanMateria::getMateria)
+                .toList();
 
-        return new TituloIntermedioOrigen(nombre, total, aprobadas, total - aprobadas);
+        return new TituloIntermedioOrigen(
+                nombre, total, aprobadas, pendientes.size(), pendientes);
     }
 
     public boolean tieneDestinoConMismaMateria(Materia materia) {

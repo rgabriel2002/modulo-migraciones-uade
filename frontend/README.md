@@ -117,9 +117,12 @@ El front queda servido en **http://localhost:8080/**.
    equivalencias con las materias reconocidas).
 
 Si el **plan de origen** tiene título intermedio (ej. Ingeniería → Analista
-en Informática), el informe muestra un aviso: “Te faltan N materias para
-obtener el título intermedio de tu plan actual”. Con el legajo `1100002`
-(origen 1621) son 27 (31 del título menos 4 aprobadas).
+en Informática), el informe muestra un aviso con dos cards diferenciadas:
+**“Título intermedio de tu plan de origen”** (amarilla, “Te faltan N materias…”,
+con un detalle desplegable que lista cuáles son) y **“Avance del título
+intermedio en tu plan de destino”** (blanca, con barra de porcentaje). Con el
+legajo `1100002` (origen 1621) son 27 (31 del título menos 4 aprobadas); con
+`1100003` (Electrónica) son 20 de 31.
 
 El legajo se persiste en `localStorage` con la clave `simulador-legajo`. La
 pestaña activa se persiste en la URL con `?vista=mapa` (sin el parámetro se

@@ -162,6 +162,8 @@ class ApiEndpointsTest {
                 .andExpect(jsonPath("$.tituloIntermedioOrigen.total").value(31))
                 .andExpect(jsonPath("$.tituloIntermedioOrigen.aprobadas").value(11))
                 .andExpect(jsonPath("$.tituloIntermedioOrigen.restantes").value(20))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.pendientes.length()").value(20))
+                .andExpect(jsonPath("$.tituloIntermedioOrigen.pendientes[0].codigo").value("3.1.020"))
                 // Materias compartidas con Ingeniería: reconocidas por MISMA_MATERIA.
                 .andExpect(jsonPath("$.items[21].codigo").value("3.1.049"))
                 .andExpect(jsonPath("$.items[21].estado").value("APROBADA"))

@@ -46,6 +46,7 @@ export type TituloIntermedioOrigen = {
   total: number;
   aprobadas: number;
   restantes: number;
+  pendientes: MateriaRef[];
 };
 
 export type Resumen = {

@@ -140,6 +140,11 @@ class MotorSimulacionTest {
         assertThat(resultado.tituloIntermedioOrigen().total()).isEqualTo(6);
         assertThat(resultado.tituloIntermedioOrigen().aprobadas()).isEqualTo(2);
         assertThat(resultado.tituloIntermedioOrigen().restantes()).isEqualTo(4);
+        // Pendientes ordenadas por ubicación: discreta, programación I,
+        // base de datos y programación II (fundamentos y sistemas aprobadas).
+        assertThat(resultado.tituloIntermedioOrigen().pendientes())
+                .extracting(Materia::getCodigo)
+                .containsExactly("9.9.001", "9.9.006", "9.9.002", "9.9.003");
     }
 
     @Test
