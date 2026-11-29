@@ -186,13 +186,16 @@ No modifica datos ni agrega endpoints: es una vista de solo lectura.
 | Legajo multi-carrera | `1100002` |
 | Alumna | Alumna Multi Carrera |
 | Planes activos | `1621` — Ingeniería en Informática y `5010` — Contador Público |
+| Legajo Electrónica | `1100003` |
+| Alumno | Alumno De Electrónica |
+| Plan activo | `9524` — Ingeniería Electrónica |
 
 Facultades: **Facultad de Ingeniería y Ciencias Exactas** (planes `1121`
-Tecnicatura, `1621` Ingeniería, `5040` Biotecnología) y **Facultad de
-Ciencias Económicas** (planes `5010`/`5015` Contador Público, `5020`
-Licenciatura en Administración de Empresas, `5030` Licenciatura en Finanzas).
-Todos los planes tienen las materias reales de UADE (211 materias, 186
-correlatividades).
+Tecnicatura, `1621` Ingeniería, `5040` Biotecnología, `9524` Ingeniería
+Electrónica) y **Facultad de Ciencias Económicas** (planes `5010`/`5015`
+Contador Público, `5020` Licenciatura en Administración de Empresas, `5030`
+Licenciatura en Finanzas). Todos los planes tienen las materias reales de
+UADE (262 materias, 236 correlatividades).
 
 Resultado esperado para `1100001` (`1121` → `1621`, plan real de 51 materias):
 
@@ -206,7 +209,9 @@ Resultado esperado para `1100001` (`1121` → `1621`, plan real de 51 materias):
 
 Con `1100002` hay dos casos extra: cambio de facultad (`1621` → `5010`, con
 `Res. 456/22`: `3.4.164` → `1.1.144`) y actualización de plan de la misma
-carrera (`5010` → `5015`, Contador Público plan 2026).
+carrera (`5010` → `5015`, Contador Público plan 2026). Con `1100003` se
+prueba el plan nuevo de Ingeniería Electrónica y su título intermedio
+(“Te faltan 20 materias…”).
 
 Casos de error:
 
@@ -487,9 +492,10 @@ conservan los fades y se quita el desplazamiento.
 - El PDF del reporte es un acta simple (sin plantilla institucional ni firma
   digital); una versión oficial se definirá con la facultad.
 - Consume 5 de los 7 endpoints.
-- Hay dos legajos y siete planes en los datos demo (dos facultades, planes
+- Hay tres legajos y ocho planes en los datos demo (dos facultades, planes
   reales); el legajo `1100002` cubre multi-carrera, cambio de facultad y
-  actualización de plan (`5010` → `5015`).
+  actualización de plan (`5010` → `5015`), y `1100003` el plan de Ingeniería
+  Electrónica (`9524`).
 - El backend no expone el año del plan, así que el título del mapa muestra
   carrera y código (`Ingeniería en Informática · Plan 1621`), sin “Año 2021”.
 - No hay tests automatizados del front.

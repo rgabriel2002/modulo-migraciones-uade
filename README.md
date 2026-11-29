@@ -347,19 +347,20 @@ La migración `V2__datos_demo.sql` carga automáticamente:
 | Plan destino | `1621` — Ingeniería en Informática |
 | Legajo multi-carrera | `1100002` — `1621` + `5010` (Contador Público) activos |
 | Plan nuevo (actualización) | `5015` — Contador Público resolución 2026 |
+| Legajo Electrónica | `1100003` — `9524` (Ingeniería Electrónica) |
 | Equivalencias | `Res. 123/21`: `3.4.225` → `3.4.069` · `Res. 456/22`: `3.4.164` → `1.1.144` |
 
 Datos cargados (planes reales de UADE):
 
 - 2 facultades.
-- 6 carreras.
-- 7 planes (incluye `5015`, plan 2026 de Contador para demo de actualización).
-- 211 materias.
-- 279 registros de `plan_materia`.
-- 186 correlatividades.
+- 7 carreras.
+- 8 planes (incluye `5015`, plan 2026 de Contador, y `9524`, Ingeniería Electrónica 2024).
+- 262 materias.
+- 333 registros de `plan_materia`.
+- 236 correlatividades.
 - 2 equivalencias.
-- 2 estudiantes.
-- 15 registros de historial.
+- 3 estudiantes.
+- 27 registros de historial.
 - 3 cursadas.
 
 ### Verificar las migraciones
